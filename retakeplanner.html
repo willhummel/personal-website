@@ -71,6 +71,7 @@ a{color:var(--accent)}
 .rail h2,.main h2{font-size:1.4rem;font-weight:600;letter-spacing:var(--track)}
 .rail h3{font-size:.94rem;font-weight:500;text-transform:uppercase;letter-spacing:var(--track);margin:26px 0 4px}
 .rail-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:10px}
+.sch-head .rail-head{margin-bottom:0}
 .linkbtn{border:0;background:none;color:var(--accent);cursor:pointer;padding:2px 0;font-size:13px;text-decoration:underline;text-underline-offset:3px}
 .example{font-size:13px;background:var(--accent-soft);border-radius:8px;padding:8px 10px;margin-bottom:12px;display:flex;justify-content:space-between;gap:8px;align-items:center}
 
@@ -272,7 +273,7 @@ footer.how ul{padding-left:18px;margin:6px 0}
     <main class="main">
       <section aria-labelledby="sch-title">
         <div class="sch-head">
-          <h2 id="sch-title">Colleges</h2>
+          <div class="rail-head"><h2 id="sch-title">Colleges</h2><button type="button" class="linkbtn" id="clear-list">Clear all</button></div>
           <div class="adder">
             <label for="search" class="adder-label">Add a college to your list</label>
             <input id="search" type="search" placeholder="Search by name, e.g. Tufts" autocomplete="off" aria-controls="sugg">
@@ -734,6 +735,7 @@ document.querySelectorAll('[data-target]').forEach(b=>b.addEventListener('click'
   save(); renderSittings(); renderResults();
   const f = document.querySelector(`#targets .sit:last-child input[type=number]`); if (f) f.focus();
 }));
+$('#clear-list').addEventListener('click',()=>{ state.list=[]; openRows.clear(); save(); renderResults(); });
 $('#clear-all').addEventListener('click',()=>{ state.sittings=[]; state.example=false; save(); renderSittings(); renderResults(); });
 $('#example-note').addEventListener('click',e=>{ if(e.target.id==='clear-ex'){ state.sittings=[]; state.example=false; save(); renderSittings(); renderResults(); }});
 
@@ -955,6 +957,7 @@ function renderResults(){
   document.querySelectorAll('#view button').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.view===state.view)));
   $('#sort').value = state.sort;
   document.querySelector('#view [data-view="list"]').textContent = `My list (${listSchools.length})`;
+  $('#clear-list').hidden = !state.list.length;
   document.querySelector('#view [data-view="all"]').textContent = `All colleges (${allSchools().length})`;
 }
 
